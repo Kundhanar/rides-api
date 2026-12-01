@@ -1,0 +1,23 @@
+[project]
+name = "rides-api"
+version = "1.0.0"
+description = "Bike-share Rides API: reservations, rides and billing with FastAPI + PostgreSQL"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+ignore = ["B008", "UP046"]  # UP046: keep Generic[T] for broad Pydantic compatibility
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "tests", "scripts"]
+known-third-party = ["alembic"]
